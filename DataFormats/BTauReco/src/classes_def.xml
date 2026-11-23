@@ -330,6 +330,8 @@
   <class name="edm::reftobase::RefHolder<reco::ParticleTransformerAK4TagInfoRef>" />
   <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::UnifiedParticleTransformerAK4TagInfoRef>" />
   <class name="edm::reftobase::RefHolder<reco::UnifiedParticleTransformerAK4TagInfoRef>" />  
+  <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::UnifiedParticleTransformerAK4v3protoTagInfoRef>" />
+  <class name="edm::reftobase::RefHolder<reco::UnifiedParticleTransformerAK4v3protoTagInfoRef>" />
   <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::CombinedTauTagInfoRef>" />
   <class name="edm::reftobase::RefHolder<reco::CombinedTauTagInfoRef>" />
   <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::IsolatedTauTagInfoRef>" />
@@ -369,6 +371,8 @@
   <class name="edm::reftobase::RefHolder<reco::ParticleTransformerAK4TagInfoFwdRef>" />
   <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::UnifiedParticleTransformerAK4TagInfoFwdRef>" />
   <class name="edm::reftobase::RefHolder<reco::UnifiedParticleTransformerAK4TagInfoFwdRef>" />
+  <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::UnifiedParticleTransformerAK4v3protoTagInfoFwdRef>" />
+  <class name="edm::reftobase::RefHolder<reco::UnifiedParticleTransformerAK4v3protoTagInfoFwdRef>" />
   <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::CombinedTauTagInfoFwdRef>" />
   <class name="edm::reftobase::RefHolder<reco::CombinedTauTagInfoFwdRef>" />
   <class name="edm::reftobase::Holder<reco::BaseTagInfo, reco::IsolatedTauTagInfoFwdRef>" />
@@ -479,6 +483,14 @@
   <class name="reco::UnifiedParticleTransformerAK4TagInfoRefProd"/>
   <class name="reco::UnifiedParticleTransformerAK4TagInfoRefVector"/>
   <class name="edm::Wrapper<reco::UnifiedParticleTransformerAK4TagInfoCollection>"/>
+
+  <class name="reco::UnifiedParticleTransformerAK4v3protoTagInfo"/>
+  <class name="reco::UnifiedParticleTransformerAK4v3protoTagInfoCollection"/>
+  <class name="reco::UnifiedParticleTransformerAK4v3protoTagInfoRef"/>
+  <class name="reco::UnifiedParticleTransformerAK4v3protoTagInfoFwdRef"/>
+  <class name="reco::UnifiedParticleTransformerAK4v3protoTagInfoRefProd"/>
+  <class name="reco::UnifiedParticleTransformerAK4v3protoTagInfoRefVector"/>
+  <class name="edm::Wrapper<reco::UnifiedParticleTransformerAK4v3protoTagInfoCollection>"/>
   
   <class name="reco::DeepDoubleXTagInfo"/>
   <class name="reco::DeepDoubleXTagInfoCollection"/>

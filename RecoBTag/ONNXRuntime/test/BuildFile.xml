@@ -1,0 +1,8 @@
+<library file="UParTAK4v3proto/UParTAK4v3protoModelClosure.cc" name="testRecoBTagONNXRuntimeUParTAK4v3proto">
+  <use name="FWCore/Framework"/>
+  <use name="FWCore/MessageLogger"/>
+  <use name="FWCore/ParameterSet"/>
+  <use name="PhysicsTools/ONNXRuntime"/>
+  <use name="json"/>
+  <flags EDM_PLUGIN="1"/>
+</library>

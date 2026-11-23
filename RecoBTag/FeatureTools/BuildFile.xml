@@ -3,6 +3,12 @@
 <use name="DataFormats/PatCandidates"/>
 <use name="DataFormats/ParticleFlowCandidate"/>
 <use name="TrackingTools/IPTools"/>
+<use name="TrackingTools/PatternTools"/>
+<use name="TrackingTools/GeomPropagators"/>
+<use name="TrackingTools/TransientTrack"/>
+<use name="RecoVertex/VertexTools"/>
+<use name="RecoVertex/VertexPrimitives"/>
+<use name="rootphysics"/>
 <use name="RecoBTag/TrackProbability"/>
 <use name="PhysicsTools/ONNXRuntime"/>
 <use name="json"/>
