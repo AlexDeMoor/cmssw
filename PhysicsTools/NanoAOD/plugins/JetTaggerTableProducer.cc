@@ -3,6 +3,7 @@
 #include "FWCore/Framework/interface/MakerMacros.h"
 #include "FWCore/Framework/interface/stream/EDProducer.h"
 #include "FWCore/ParameterSet/interface/ParameterSet.h"
+#include "FWCore/Utilities/interface/Exception.h"
 #include "FWCore/Utilities/interface/StreamID.h"
 #include "RecoBTag/FeatureTools/interface/TrackInfoBuilder.h"
 
@@ -42,8 +43,8 @@ private:
 
   edm::EDGetTokenT<edm::View<T>> jet_token_;
 
-  typedef std::vector<reco::UnifiedParticleTransformerAK4TagInfo> TagInfoCollection;
-  const edm::EDGetTokenT<TagInfoCollection> tag_info_src_;
+  // label of the tag info embedded in the jets (module label up to "TagInfos")
+  const std::string tag_info_name_;
 
   constexpr static bool usePhysForLightAndUndefined = false;
 };
@@ -60,7 +61,7 @@ JetTaggerTableProducer<T>::JetTaggerTableProducer(const edm::ParameterSet &iConf
       n_sv_(iConfig.getParameter<unsigned int>("n_sv")),
       n_lt_(iConfig.getParameter<unsigned int>("n_lt")),
       jet_token_(consumes<edm::View<T>>(iConfig.getParameter<edm::InputTag>("jets"))),
-      tag_info_src_(consumes<TagInfoCollection>(iConfig.getParameter<edm::InputTag>("tagInfo_src"))) {
+      tag_info_name_(iConfig.getParameter<std::string>("tagInfoName")) {
   produces<nanoaod::FlatTable>(nameDeepJet_);
 }
 
@@ -69,14 +70,7 @@ JetTaggerTableProducer<T>::~JetTaggerTableProducer() {}
 
 template <typename T>
 void JetTaggerTableProducer<T>::produce(edm::Event &iEvent, const edm::EventSetup &iSetup) {
-  // elements in all these collections must have the same order!
-
-  // only necessary to explicitly check correct matching of jets
-
   auto jets = iEvent.getHandle(jet_token_);
-
-  edm::Handle<TagInfoCollection> tag_infos;
-  iEvent.getByToken(tag_info_src_, tag_infos);
 
   unsigned nJets = jets->size();
 
@@ -179,12 +173,22 @@ void JetTaggerTableProducer<T>::produce(edm::Event &iEvent, const edm::EventSetu
   std::vector<std::vector<float>> lt_phi_nLT(n_lt_, std::vector<float>(nJets));
   std::vector<std::vector<float>> lt_e_nLT(n_lt_, std::vector<float>(nJets));
 
-  if (!tag_infos->empty()) {
+  if (nJets > 0) {
     for (unsigned i_jet = 0; i_jet < nJets; ++i_jet) {
       // jet loop reads tag info instead of constituent info
 
-      const auto &taginfo = (*tag_infos)[i_jet];
-      const auto &features = taginfo.features();
+      // Use the tag info embedded in the jet: PATJetUpdater matched it by jet reference.
+      // The standalone tag info collection cannot be read by index, it follows the raw pT
+      // order while the jets are sorted by corrected pT.
+      const auto *taginfo =
+          dynamic_cast<const reco::UnifiedParticleTransformerAK4TagInfo *>((*jets)[i_jet].tagInfo(tag_info_name_));
+      if (taginfo == nullptr) {
+        throw cms::Exception("Configuration")
+            << "JetTaggerTableProducer: jet " << i_jet << " has no embedded tag info '" << tag_info_name_
+            << "'. The jets must come from a PATJetUpdater with addTagInfos = True and this tag info in "
+               "tagInfoSources.\n";
+      }
+      const auto &features = taginfo->features();
 
       // jet.pt and jet.eta as well as other jet variables (ShallowTagInfo) already included (via DeepCSV)
       // number of elements in different collections
@@ -630,7 +634,7 @@ void JetTaggerTableProducer<T>::fillDescriptions(edm::ConfigurationDescriptions 
   desc.add<unsigned int>("n_sv", 2);
   desc.add<unsigned int>("n_lt", 2);
   desc.add<edm::InputTag>("jets", edm::InputTag("slimmedJetsPuppi"));
-  desc.add<edm::InputTag>("tagInfo_src", edm::InputTag("pfUnifiedParticleTransformerAK4TagInfosPuppiWithDeepInfo"));
+  desc.add<std::string>("tagInfoName", "pfUnifiedParticleTransformerAK4");
   descriptions.addWithDefaultLabel(desc);
 }
 
